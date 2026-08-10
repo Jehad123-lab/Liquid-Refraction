@@ -1,0 +1,8 @@
+{
+  "name": "Liquid Refraction",
+  "description": "An interactive WebGL experiment featuring realistic liquid refractions, procedural displacement, and responsive sound design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
