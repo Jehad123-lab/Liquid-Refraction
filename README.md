@@ -1,33 +1,32 @@
-# PrismaHarmonics 3D
+# Liquid Refraction
 
-An interactive 3D WebGL glass xylophone helix with GPGPU fluid dynamics simulation, custom GLSL shaders, optical refraction, and polyphonic Web Audio.
+An interactive 3D WebGL experiment featuring realistic liquid refractions, procedural GLSL Simplex noise displacement, optical transmission with chromatic dispersion, post-processing bloom, and responsive Web Audio chimes.
 
 ## Features
 
-- **Instanced Glass Helix & Parametric Layouts**: 64+ bars rendered in a single draw call, posed dynamically with custom instance transforms supporting Helix, DNA Double Helix, Wave, and Tower layouts.
-- **Continuous Scroll Conveyor**: Smooth, endless scroll wrapping using phase offset calculations, providing seamless navigation through pitch scales.
-- **Frosted Transmission & Custom Glass Shaders**: Real-time optical refraction, Fresnel reflectance, chromatic dispersion, and thin-film iridescence rendered in custom GLSL fragment shaders.
-- **GPGPU Fluid Dynamics Simulation**: Interactive cursor-driven fluid velocity solver that injects fluid swirls into the glass shading and visual feedback.
-- **Polyphonic Web Audio Engine**: Pitch-shifted pentatonic sampler with low-latency Web Audio API execution, iOS audio session handling, and auto-sweep demo mode.
-- **Interactive Preset Selector & Live Tuning**: Switchable 3D geometries (Crystal Prism, Orb, Chime, Pyramid, Petal, Gem) with custom color gradients, layout modes, auto-scroll, and auto-sweep controls.
+- **Physical Liquid Refraction**: `MeshPhysicalMaterial` configured with water-like IOR (`1.33`), transmission, thickness, clearcoat, and chromatic dispersion.
+- **Custom GLSL Vertex Displacement**: 3D Simplex noise ripples with real-time analytical normal recalculation and cursor-reactive surface bulging.
+- **Orbiting Bubble Field**: Central hero sphere surrounded by smoothly drifting satellite liquid droplets with raycast hover detection.
+- **Post-Processing Pipeline**: `EffectComposer` with `RenderPass`, `UnrealBloomPass`, and ACES Filmic tone mapping.
+- **Responsive Web Audio**: Synthesized sine chimes triggered cleanly on bubble hover transitions.
 
 ## Project Structure
 
-```
+```text
 src/
-├── js/
-│   ├── components/
-│   │   ├── Stacks/          # Core 3D instanced geometry, helix transforms, audio & picking
-│   │   ├── FluidSim.ts      # GPGPU fluid dynamics simulation engine
-│   │   └── XylophoneBg.ts   # Dynamic background rendering
-│   ├── configs/
-│   │   ├── Presets.ts       # Preset configurations & color gradients
-│   │   └── XylophoneConfig.ts # Quality settings & global parameters
-│   ├── ui/
-│   │   ├── PresetSelector.ts# Interactive control panel GUI
-│   │   └── SoundToggle.ts   # Audio mute / unmute UI control
-│   └── main.ts              # Scene setup, rendering loop, postprocessing pipeline
-└── shaders/                 # GLSL shaders for fluid simulation & frosted glass materials
+├── audio/
+│   └── SoundEngine.ts       # Web Audio API unlock & hover chime synthesis
+├── config/
+│   └── sceneConfig.ts       # Centralized camera, lighting, material, and audio settings
+├── scene/
+│   ├── BubbleField.ts       # Hero + satellite spheres, raycasting, and motion updates
+│   ├── EnvironmentLoader.ts # Equirectangular environment loader with procedural fallback
+│   └── LiquidApp.ts         # Three.js scene, post-processing, timer, and lifecycle
+├── shaders/
+│   └── displacement.ts      # GLSL Simplex noise & surface displacement shader hook
+├── styles/
+│   └── main.css             # Canvas and loading overlay styles
+└── main.ts                  # Application entry point
 ```
 
 ## Development
@@ -38,7 +37,7 @@ Start the development server:
 npm run dev
 ```
 
-Type-check and lint:
+Type-check:
 
 ```bash
 npm run lint
@@ -61,4 +60,3 @@ npm run preview
 ## License
 
 [MIT](LICENSE)
-
